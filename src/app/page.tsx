@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getPokemonList } from "@/lib/pokemon";
 import type { PokemonListWithDetails } from "@/types/pokemon";
 import { PokemonCard } from "@/components/molecules/PokemonCard";
@@ -15,7 +16,13 @@ export default async function Home() {
         <section>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {pokemonList.results.map((pokemon) => (
-              <PokemonCard key={pokemon.name} pokemon={pokemon} />
+              <Link
+                key={pokemon.name}
+                href={`/pokemon/${pokemon.name}`}
+                className="group"
+              >
+                <PokemonCard pokemon={pokemon} />
+              </Link>
             ))}
           </div>
         </section>

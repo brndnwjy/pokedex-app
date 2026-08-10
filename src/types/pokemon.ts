@@ -15,11 +15,29 @@ export interface PokemonApiSprites {
   };
 }
 
+export interface PokemonApiAbilityEntry {
+  ability: {
+    name: string;
+    url: string;
+  };
+  is_hidden: boolean;
+  slot: number;
+}
+
+export interface PokemonApiMoveEntry {
+  move: {
+    name: string;
+    url: string;
+  };
+}
+
 export interface PokemonApiDetailResponse {
   id: number;
   name: string;
   sprites: PokemonApiSprites;
   types: readonly PokemonApiTypeEntry[];
+  abilities: readonly PokemonApiAbilityEntry[];
+  moves: readonly PokemonApiMoveEntry[];
 }
 
 export interface PokemonDetails {

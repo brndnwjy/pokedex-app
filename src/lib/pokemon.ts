@@ -51,3 +51,16 @@ export async function getPokemonList(
     results: detailedResults,
   };
 }
+
+export async function getPokemonDetails(name: string): Promise<PokemonApiDetailResponse> {
+  const normalizedName = encodeURIComponent(name.toLowerCase());
+  const response = await fetch(`${POKEAPI_BASE}/${normalizedName}`, {
+    next: { revalidate: 60 },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Pokemon details fetch failed for ${name}: ${response.status}`);
+  }
+
+  return (await response.json()) as PokemonApiDetailResponse;
+}
