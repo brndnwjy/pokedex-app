@@ -11,6 +11,7 @@ export default async function PokemonPage({ params }: { params: Promise<PokemonD
   const pokemon: PokemonApiDetailResponse = await getPokemonDetails(name);
   const artworkUrl =
     pokemon.sprites.other?.["official-artwork"]?.front_default || pokemon.sprites.front_default || "";
+  const formattedId = `#${pokemon.id.toString().padStart(3, "0")}`;
   const types = pokemon.types.map((entry) => entry.type.name);
   const abilities = pokemon.abilities.map((entry) => entry.ability.name);
   const moves = pokemon.moves.slice(0, 10).map((entry) => entry.move.name);
@@ -40,7 +41,10 @@ export default async function PokemonPage({ params }: { params: Promise<PokemonD
               </div>
               <div className="space-y-2">
                 <p className="text-sm uppercase tracking-[0.24em] text-slate-500">Pokémon</p>
-                <h1 className="text-4xl font-semibold capitalize text-white">{pokemon.name}</h1>
+                <div className="flex items-baseline justify-center gap-3">
+                  <span className="text-sm text-slate-400">{formattedId}</span>
+                  <h1 className="text-4xl font-semibold capitalize text-white">{pokemon.name}</h1>
+                </div>
               </div>
             </div>
 
