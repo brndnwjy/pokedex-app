@@ -1,9 +1,25 @@
-export interface PokemonTypeEntry {
+export interface PokemonApiTypeEntry {
   slot: number;
   type: {
     name: string;
     url: string;
   };
+}
+
+export interface PokemonApiSprites {
+  front_default: string | null;
+  other?: {
+    "official-artwork"?: {
+      front_default: string | null;
+    };
+  };
+}
+
+export interface PokemonApiDetailResponse {
+  id: number;
+  name: string;
+  sprites: PokemonApiSprites;
+  types: readonly PokemonApiTypeEntry[];
 }
 
 export interface PokemonDetails {
@@ -23,4 +39,8 @@ export interface PokemonListResponse {
   next: string | null;
   previous: string | null;
   results: PokemonListItem[];
+}
+
+export interface PokemonListWithDetails extends Omit<PokemonListResponse, "results"> {
+  results: readonly PokemonDetails[];
 }
