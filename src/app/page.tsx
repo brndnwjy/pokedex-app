@@ -8,9 +8,6 @@ export default async function Home() {
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-8">
         <section className="space-y-3">
           <h1 className="text-4xl font-semibold">Pokémon List</h1>
-          <p className="max-w-2xl text-base text-slate-600 dark:text-slate-300">
-            A server-rendered list of the first 20 Pokémon pulled from the PokéAPI.
-          </p>
         </section>
 
         <section>
