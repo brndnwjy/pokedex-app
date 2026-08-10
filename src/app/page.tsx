@@ -21,9 +21,6 @@ export default async function Home() {
                   Pokémon
                 </p>
                 <h2 className="mt-2 text-xl font-semibold capitalize">{pokemon.name}</h2>
-                <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-                  API data source: PokéAPI
-                </p>
               </div>
             ))}
           </div>
