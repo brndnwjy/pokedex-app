@@ -40,11 +40,11 @@ export default async function PokemonPage({ params }: { params: Promise<PokemonD
                 />
               </div>
               <div className="space-y-2">
-                <p className="text-sm uppercase tracking-[0.24em] text-slate-500">Pokémon</p>
                 <div className="flex items-baseline justify-center gap-3">
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-500">Pokémon</p>
                   <span className="text-sm text-slate-400">{formattedId}</span>
-                  <h1 className="text-4xl font-semibold capitalize text-white">{pokemon.name}</h1>
                 </div>
+                <h1 className="text-4xl font-semibold capitalize text-white">{pokemon.name}</h1>
               </div>
             </div>
 
