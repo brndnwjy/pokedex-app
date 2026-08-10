@@ -2,14 +2,13 @@ import Link from "next/link";
 import { getPokemonDetails } from "@/lib/pokemon";
 import type { PokemonApiDetailResponse } from "@/types/pokemon";
 
-interface PokemonPageProps {
-  params: {
-    name: string;
-  };
-}
+type PokemonDetailRouteParams = {
+  name: string;
+};
 
-export default async function PokemonPage({ params }: PokemonPageProps) {
-  const pokemon: PokemonApiDetailResponse = await getPokemonDetails(params.name);
+export default async function PokemonPage({ params }: { params: Promise<PokemonDetailRouteParams> }) {
+  const { name } = await params;
+  const pokemon: PokemonApiDetailResponse = await getPokemonDetails(name);
   const artworkUrl =
     pokemon.sprites.other?.["official-artwork"]?.front_default || pokemon.sprites.front_default || "";
   const types = pokemon.types.map((entry) => entry.type.name);
