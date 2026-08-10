@@ -75,9 +75,6 @@ export default async function PokemonPage({ params }: { params: Promise<PokemonD
               <div className="rounded-3xl bg-slate-950/80 p-5">
                 <div className="flex items-center justify-between">
                   <p className="text-sm uppercase tracking-[0.24em] text-slate-500">Moves</p>
-                  <span className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">
-                    First 10
-                  </span>
                 </div>
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {moves.map((move) => (
